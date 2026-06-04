@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Distribusi — HijauKota</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="../dashboard/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌿</div>
+      <h1>HijauKota</h1>
+      <span>SDGs 15</span>
+      <button id="close-sidebar" class="mobile-only" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Analitik</div>
+      <a href="../dashboard/index.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard Utama</a>
+      <a href="../peta/index.html" class="nav-item active"><i class="fas fa-map-marked-alt"></i> Peta Distribusi</a>
+      
+      <div class="nav-section">Manajemen</div>
+      <a href="../laporan/index.html" class="nav-item"><i class="fas fa-inbox"></i> Laporan Warga</a>
+      <a href="../inventaris/index.html" class="nav-item"><i class="fas fa-leaf"></i> Inventarisasi Flora</a>
+      <a href="../kamera/index.html" class="nav-item auth-editor"><i class="fas fa-camera"></i> Scan Tumbuhan (AI)</a>
+      <a href="../donasi/index.html" class="nav-item auth-editor"><i class="fas fa-hand-holding-heart"></i> Donasi RTH</a>
+      
+      <div class="nav-section auth-admin">Sistem</div>
+      <a href="../pengguna/index.html" class="nav-item auth-admin"><i class="fas fa-users-cog"></i> Manajemen Pengguna</a>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar-initial">U</div>
+      <div style="flex:1;">
+        <div class="user-name" id="user-name-display">User</div>
+        <div class="user-role" id="user-role-display">Role</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="btn btn-outline btn-sm mobile-only" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Peta Distribusi Interaktif</span>
+      </div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--gray-500);" class="desktop-only">Malang Raya · <span id="live-time"></span></span>
+        <button class="btn btn-primary btn-sm auth-editor" onclick="refreshMap()"><i class="fas fa-sync-alt"></i> Refresh Peta</button>
+      </div>
+    </div>
+
+    <div class="page active">
+      <div class="card">
+        <div class="map-header">
+          <div>
+            <h3 class="card-title">Sebaran Vegetasi Real-Time</h3>
+            <p style="font-size:12px; color:var(--gray-500); margin-top:2px;">Visualisasi kondisi pohon di wilayah operasional.</p>
+          </div>
+        </div>
+        
+        <div class="map-filters">
+          <button class="filter-btn all active" onclick="filterMap('all', this)"><i class="fas fa-layer-group"></i> Semua</button>
+          <button class="filter-btn green" onclick="filterMap('Sehat', this)">🟢 Sehat</button>
+          <button class="filter-btn yellow" onclick="filterMap('Sakit', this)">🟡 Sakit</button>
+          <button class="filter-btn red" onclick="filterMap('Kritis', this)">🔴 Kritis</button>
+        </div>
+
+        <div id="map-container"></div>
+      </div>
+
+      <div class="card legend-card">
+        <div class="card-title">Informasi Batasan Wilayah</div>
+        <div class="legend-grid">
+          <div class="legend-item s-sehat">
+            <strong>Zona Hijau</strong>
+            <p>Kondisi vegetasi prima dan minim gangguan penyakit.</p>
+          </div>
+          <div class="legend-item s-sakit">
+            <strong>Zona Waspada</strong>
+            <p>Terdeteksi infeksi hama lokal, perlu penanganan ringan.</p>
+          </div>
+          <div class="legend-item s-kritis">
+            <strong>Zona Darurat</strong>
+            <p>Kerusakan struktural pohon tinggi, rawan tumbang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

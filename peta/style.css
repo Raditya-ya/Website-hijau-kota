@@ -1,0 +1,106 @@
+#map-container {
+  height: 500px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  z-index: 1;
+}
+
+.map-header {
+  margin-bottom: 16px;
+}
+
+.map-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--gray-300);
+  background: #fff;
+  color: var(--gray-700);
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: var(--gray-50);
+}
+
+.filter-btn.active {
+  border-color: transparent;
+}
+
+.filter-btn.all.active { background: var(--gray-800); color: #fff; }
+.filter-btn.green.active { background: #dcfce7; color: #166534; }
+.filter-btn.yellow.active { background: #fef3c7; color: #92400e; }
+.filter-btn.red.active { background: #fee2e2; color: #991b1b; }
+
+.legend-card {
+  margin-top: 20px;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.legend-item {
+  padding: 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--gray-300);
+}
+
+.legend-item strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.legend-item p {
+  font-size: 11px;
+  color: var(--gray-600);
+  line-height: 1.4;
+}
+
+.legend-item.s-sehat { background: #f0fdf4; border-left-color: #22c55e; color: #166534; }
+.legend-item.s-sakit { background: #fffbeb; border-left-color: #f59e0b; color: #92400e; }
+.legend-item.s-kritis { background: #fff1f2; border-left-color: #ef4444; color: #991b1b; }
+
+.custom-popup {
+  font-family: var(--font);
+}
+
+.custom-popup h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.custom-popup p {
+  font-size: 11px;
+  margin: 2px 0;
+  color: var(--gray-600);
+}
+
+@media (max-width: 900px) {
+  .legend-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  #map-container {
+    height: 380px;
+  }
+}

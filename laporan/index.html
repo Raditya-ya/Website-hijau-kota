@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Warga — HijauKota</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../dashboard/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌿</div>
+      <h1>HijauKota</h1>
+      <span>SDGs 15</span>
+      <button id="close-sidebar" class="mobile-only" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Analitik</div>
+      <a href="../dashboard/index.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard Utama</a>
+      <a href="../peta/index.html" class="nav-item"><i class="fas fa-map-marked-alt"></i> Peta Distribusi</a>
+      
+      <div class="nav-section">Manajemen</div>
+      <a href="../laporan/index.html" class="nav-item active"><i class="fas fa-inbox"></i> Laporan Warga</a>
+      <a href="../inventaris/index.html" class="nav-item"><i class="fas fa-leaf"></i> Inventarisasi Flora</a>
+      <a href="../kamera/index.html" class="nav-item auth-editor"><i class="fas fa-camera"></i> Scan Tumbuhan (AI)</a>
+      <a href="../donasi/index.html" class="nav-item auth-editor"><i class="fas fa-hand-holding-heart"></i> Donasi RTH</a>
+      
+      <div class="nav-section auth-admin">Sistem</div>
+      <a href="../pengguna/index.html" class="nav-item auth-admin"><i class="fas fa-users-cog"></i> Manajemen Pengguna</a>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar-initial">U</div>
+      <div style="flex:1;">
+        <div class="user-name" id="user-name-display">User</div>
+        <div class="user-role" id="user-role-display">Role</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="btn btn-outline btn-sm mobile-only" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Manajemen Laporan Warga</span>
+      </div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--gray-500);" class="desktop-only">Malang Raya · <span id="live-time"></span></span>
+        <button class="btn btn-primary btn-sm auth-editor" onclick="openModal('modal-laporan')"><i class="fas fa-plus"></i> Tambah Laporan</button>
+      </div>
+    </div>
+
+    <div class="page active">
+      <div class="card">
+        <div class="search-bar">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input class="search-input" type="text" id="lap-search" placeholder="Cari judul laporan atau lokasi..." oninput="filterLaporan()">
+          </div>
+          <select class="filter-select" id="lap-filter-status" onchange="filterLaporan()">
+            <option value="">Semua Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select class="filter-select" id="lap-filter-kec" onchange="filterLaporan()">
+            <option value="">Semua Kecamatan</option>
+            <option value="Klojen">Klojen</option>
+            <option value="Lowokwaru">Lowokwaru</option>
+            <option value="Blimbing">Blimbing</option>
+            <option value="Sukun">Sukun</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Judul Laporan</th>
+                <th>Pelapor</th>
+                <th>Lokasi</th>
+                <th>Waktu</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="laporan-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="detail-laporan-container" style="display:none;">
+        <div class="card-header">
+          <div class="card-title" id="detail-id">Detail Laporan</div>
+          <button class="btn btn-outline btn-sm" onclick="closeDetail()">✕ Tutup</button>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="detail-label">FOTO BUKTI WARGA</div>
+            <div class="mock-photo-box">🌳</div>
+            <div style="margin-top:8px; font-size:12px; color:var(--gray-500);" id="detail-pelapor-sub"></div>
+          </div>
+          <div>
+            <div class="detail-label">INFORMASI DISPOSISI</div>
+            <div class="detail-info-box">
+              <h4 id="detail-judul" style="margin-bottom:6px; font-size:15px;"></h4>
+              <p id="detail-lokasi" style="font-size:13px; color:var(--gray-600); margin-bottom:12px;"></p>
+              
+              <div class="auth-editor">
+                <label class="detail-label" style="margin-top:10px;">Pilih Tim Lapangan</label>
+                <select class="form-control" id="dispatch-team" style="margin-bottom:10px;">
+                  <option value="Tim Mandiri Klojen">Tim DLH Klojen A</option>
+                  <option value="Tim Reaksi Cepat Sukun">Tim DLH Sukun B</option>
+                  <option value="Tim Patroli Lowokwaru">Tim DLH Lowokwaru</option>
+                </select>
+                <button class="btn btn-primary" style="width:100%;" onclick="dispatchTask()"><i class="fas fa-paper-plane"></i> Kirim Surat Tugas Digital</button>
+              </div>
+              <div class="auth-viewer-message" id="viewer-msg" style="display:none; font-size:12px; color:var(--amber-500); background:#fef3c7; padding:8px; border-radius:6px; margin-top:10px;">
+                *Akun Viewer hanya dapat memantau data tanpa mengubah status operasional.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-laporan">
+  <div class="modal">
+    <h3>Buat Laporan Baru</h3><br>
+    <div class="form-group">
+      <input type="text" id="add-lap-judul" class="form-control" placeholder="Judul Laporan (misal: Pohon Tumbang)">
+    </div>
+    <div class="form-group">
+      <input type="text" id="add-lap-lokasi" class="form-control" placeholder="Lokasi Spesifik (misal: Jl. Veteran No. 8)">
+    </div>
+    <div class="form-group">
+      <select id="add-lap-kec" class="form-control">
+        <option value="Klojen">Klojen</option>
+        <option value="Lowokwaru">Lowokwaru</option>
+        <option value="Blimbing">Blimbing</option>
+        <option value="Sukun">Sukun</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('modal-laporan')">Batal</button>
+      <button class="btn btn-primary" onclick="saveLaporan()">Ajukan Laporan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

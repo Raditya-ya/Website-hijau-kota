@@ -1,0 +1,153 @@
+.donation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.donation-total-card {
+  background: linear-gradient(135deg, var(--green-700), var(--green-500));
+  color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.donation-total-card .amount {
+  font-size: 30px;
+  font-weight: 700;
+  font-family: var(--mono);
+  margin: 8px 0 4px;
+}
+
+.donation-total-card .label {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.status-card {
+  text-align: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-status {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.status-card .val {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.status-card .lbl {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 4px;
+}
+
+.text-red { color: var(--red-500); }
+.text-amber { color: var(--amber-500); }
+
+.card-keluar { border: 1px solid var(--red-100); }
+.card-saldo { border: 1px solid var(--gray-200); }
+
+.charts-section-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.card-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 13px;
+}
+
+th {
+  background: var(--gray-50);
+  color: var(--gray-600);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--gray-500);
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.tab.active {
+  color: var(--green-600);
+  border-bottom-color: var(--green-600);
+  font-weight: 600;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: none; align-items: center; justify-content: center; z-index: 999;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: #fff; padding: 24px; border-radius: 12px;
+  width: 90%; max-width: 480px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.form-group { margin-bottom: 12px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-control {
+  width: 100%; padding: 10px; border-radius: 6px;
+  border: 1px solid var(--gray-300); font-family: var(--font); font-size: 13px;
+  outline: none;
+}
+
+.form-control:focus { border-color: var(--green-500); }
+
+@media (max-width: 1100px) {
+  .charts-section-grid { grid-template-columns: 1fr; }
+  .donation-grid { grid-template-columns: 1fr; }
+}

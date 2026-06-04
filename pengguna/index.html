@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Pengguna - HijauKota</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../dashboard/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🌿</div>
+    <h1>HijauKota</h1>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">Analitik</div>
+    <a href="../dashboard/index.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a href="../peta/index.html" class="nav-item"><i class="fas fa-map-marked-alt"></i> Peta</a>
+    <div class="nav-section">Manajemen</div>
+    <a href="../laporan/index.html" class="nav-item"><i class="fas fa-inbox"></i> Laporan</a>
+    <a href="../inventaris/index.html" class="nav-item"><i class="fas fa-leaf"></i> Inventaris</a>
+    <a href="../kamera/index.html" class="nav-item auth-editor"><i class="fas fa-camera"></i> Scan AI</a>
+    <a href="../donasi/index.html" class="nav-item auth-editor"><i class="fas fa-hand-holding-heart"></i> Donasi</a>
+    <div class="nav-section auth-admin">Sistem</div>
+    <a href="../pengguna/index.html" class="nav-item active auth-admin"><i class="fas fa-users-cog"></i> Pengguna</a>
+  </div>
+  <div class="sidebar-user">
+    <div style="flex:1;"><div class="user-name" id="user-name-display">User</div></div>
+    <button class="btn btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+  </div>
+</nav>
+
+<div id="main">
+  <div class="topbar">
+    <span class="topbar-title">Manajemen Pengguna</span>
+    <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-user-plus"></i> Tambah Pengguna</button>
+  </div>
+  <div class="page active">
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Lengkap</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="user-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <h3>Tambah Pengguna Baru</h3><br>
+    <div class="form-group">
+      <input type="text" id="usr-nama" class="form-control" placeholder="Nama Lengkap">
+    </div>
+    <div class="form-group">
+      <input type="email" id="usr-email" class="form-control" placeholder="Email">
+    </div>
+    <div class="form-group">
+      <input type="password" id="usr-pass" class="form-control" placeholder="Password">
+    </div>
+    <div class="form-group">
+      <select id="usr-role" class="form-control">
+        <option value="Viewer">Viewer</option>
+        <option value="Editor">Editor</option>
+        <option value="Super Admin">Super Admin</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="saveUser()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

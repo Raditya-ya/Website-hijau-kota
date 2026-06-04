@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemindai Tumbuhan (AI) — HijauKota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../dashboard/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌿</div>
+      <h1>HijauKota</h1>
+      <span>SDGs 15</span>
+      <button id="close-sidebar" class="mobile-only" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Analitik</div>
+      <a href="../dashboard/index.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard Utama</a>
+      <a href="../peta/index.html" class="nav-item"><i class="fas fa-map-marked-alt"></i> Peta Distribusi</a>
+      
+      <div class="nav-section">Manajemen</div>
+      <a href="../laporan/index.html" class="nav-item"><i class="fas fa-inbox"></i> Laporan Warga</a>
+      <a href="../inventaris/index.html" class="nav-item"><i class="fas fa-leaf"></i> Inventarisasi Flora</a>
+      <a href="../kamera/index.html" class="nav-item active auth-editor"><i class="fas fa-camera"></i> Scan Tumbuhan (AI)</a>
+      <a href="../donasi/index.html" class="nav-item auth-editor"><i class="fas fa-hand-holding-heart"></i> Donasi RTH</a>
+      
+      <div class="nav-section auth-admin">Sistem</div>
+      <a href="../pengguna/index.html" class="nav-item auth-admin"><i class="fas fa-users-cog"></i> Manajemen Pengguna</a>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar-initial">U</div>
+      <div style="flex:1;">
+        <div class="user-name" id="user-name-display">User</div>
+        <div class="user-role" id="user-role-display">Role</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="btn btn-outline btn-sm mobile-only" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Pemindai Tumbuhan (AI)</span>
+      </div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--gray-500);" class="desktop-only">Malang Raya · <span id="live-time"></span></span>
+      </div>
+    </div>
+
+    <div class="page active">
+      <div id="camera-section">
+        <div class="camera-header-text">
+          <h3 class="card-title"><i class="fas fa-camera" style="color:var(--green-500);"></i> Klasifikasi & Deteksi Kesehatan</h3>
+          <p style="font-size:12px; color:var(--gray-500); margin-top:2px;">Ambil foto atau upload gambar untuk dianalisis oleh modul AI.</p>
+        </div>
+
+        <div class="camera-grid">
+          <div>
+            <div class="video-container-box">
+              <video id="video-preview" autoplay playsinline></video>
+              <canvas id="canvas-snap"></canvas>
+              <div id="no-camera">
+                <i class="fas fa-camera"></i>
+                <span>Kamera belum aktif</span>
+              </div>
+            </div>
+            <div class="camera-actions-row">
+              <button class="btn btn-primary" id="btn-camera-start" onclick="startCamera()"><i class="fas fa-video"></i> Aktifkan Kamera</button>
+              <button class="btn btn-outline" id="btn-camera-stop" onclick="stopCamera()" style="display:none;"><i class="fas fa-stop-circle"></i> Stop</button>
+              <button class="btn btn-primary" id="btn-snap" onclick="snapPhoto()" style="display:none; background:var(--green-600);"><i class="fas fa-circle"></i> Ambil Foto</button>
+            </div>
+            <div class="upload-fallback-area">
+              <label>ATAU UPLOAD FOTO</label>
+              <input type="file" accept="image/*" id="upload-photo" onchange="analyzeUpload(event)">
+            </div>
+          </div>
+
+          <div>
+            <div id="scan-preview">
+              <i class="fas fa-leaf"></i>
+              <span>Foto hasil scan akan muncul di sini</span>
+            </div>
+
+            <div id="ai-loading" class="ai-loading-box" style="display:none;">
+              <span class="spinner"></span>
+              <span>AI sedang menganalisis tumbuhan...</span>
+            </div>
+
+            <div class="scan-result-card" id="scan-result">
+              <div class="result-header">
+                <strong>Hasil Analisis AI</strong>
+                <span id="ai-confidence" class="badge">Akurasi 92%</span>
+              </div>
+              <div class="result-data-grid">
+                <div>
+                  <div class="data-label">NAMA UMUM</div>
+                  <div id="ai-nama">Mahoni</div>
+                </div>
+                <div>
+                  <div class="data-label">NAMA ILMIAH</div>
+                  <div id="ai-ilmiah">Swietenia mahagoni</div>
+                </div>
+                <div>
+                  <div class="data-label">KONDISI</div>
+                  <div id="ai-kondisi">Sehat</div>
+                </div>
+                <div>
+                  <div class="data-label">UMUR ESTIMASI</div>
+                  <div id="ai-umur">8–12 tahun</div>
+                </div>
+              </div>
+
+              <div class="data-label" style="margin-bottom:8px;">INDEKS KESEHATAN VITAL</div>
+              <div class="health-bar-wrap">
+                <div class="health-bar-label"><span>Kepadatan Daun</span><span id="bar1-val">85%</span></div>
+                <div class="health-bar"><div class="health-bar-fill" id="bar1"></div></div>
+              </div>
+              <div class="health-bar-wrap">
+                <div class="health-bar-label"><span>Warna Tajuk</span><span id="bar2-val">78%</span></div>
+                <div class="health-bar"><div class="health-bar-fill" id="bar2"></div></div>
+              </div>
+              <div class="health-bar-wrap">
+                <div class="health-bar-label"><span>Kondisi Batang</span><span id="bar3-val">91%</span></div>
+                <div class="health-bar"><div class="health-bar-fill" id="bar3"></div></div>
+              </div>
+              <div class="health-bar-wrap">
+                <div class="health-bar-label"><span>Risiko Hama</span><span id="bar4-val">12%</span></div>
+                <div class="health-bar"><div class="health-bar-fill" id="bar4"></div></div>
+              </div>
+
+              <div id="ai-catatan"></div>
+
+              <button class="btn btn-primary btn-save-data" onclick="saveToInventaris()"><i class="fas fa-database"></i> Simpan ke Inventaris</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

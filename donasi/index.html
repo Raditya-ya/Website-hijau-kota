@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donasi RTH — HijauKota</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../dashboard/style.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app-container">
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌿</div>
+      <h1>HijauKota</h1>
+      <span>SDGs 15</span>
+      <button id="close-sidebar" class="mobile-only" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Analitik</div>
+      <a href="../dashboard/index.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard Utama</a>
+      <a href="../peta/index.html" class="nav-item"><i class="fas fa-map-marked-alt"></i> Peta Distribusi</a>
+      
+      <div class="nav-section">Manajemen</div>
+      <a href="../laporan/index.html" class="nav-item"><i class="fas fa-inbox"></i> Laporan Warga</a>
+      <a href="../inventaris/index.html" class="nav-item"><i class="fas fa-leaf"></i> Inventarisasi Flora</a>
+      <a href="../kamera/index.html" class="nav-item auth-editor"><i class="fas fa-camera"></i> Scan Tumbuhan (AI)</a>
+      <a href="../donasi/index.html" class="nav-item active auth-editor"><i class="fas fa-hand-holding-heart"></i> Donasi RTH</a>
+      
+      <div class="nav-section auth-admin">Sistem</div>
+      <a href="../pengguna/index.html" class="nav-item auth-admin"><i class="fas fa-users-cog"></i> Manajemen Pengguna</a>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar-initial">U</div>
+      <div style="flex:1;">
+        <div class="user-name" id="user-name-display">User</div>
+        <div class="user-role" id="user-role-display">Role</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="btn btn-outline btn-sm mobile-only" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Donasi & Anggaran RTH</span>
+      </div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--gray-500);" class="desktop-only">Malang Raya · <span id="live-time"></span></span>
+      </div>
+    </div>
+
+    <div class="page active">
+      <div class="donation-grid">
+        <div class="donation-total-card">
+          <i class="fas fa-hand-holding-heart" style="font-size:24px;opacity:.8;"></i>
+          <div class="amount" id="total-masuk">Rp 0</div>
+          <div class="label">Total Donasi Masuk</div>
+        </div>
+        <div class="card status-card card-keluar">
+          <i class="fas fa-money-bill-wave icon-status text-red"></i>
+          <div class="val text-red" id="total-keluar">Rp 0</div>
+          <div class="lbl">Total Pengeluaran</div>
+        </div>
+        <div class="card status-card card-saldo">
+          <i class="fas fa-piggy-bank icon-status text-amber"></i>
+          <div class="val text-amber" id="total-saldo">Rp 0</div>
+          <div class="lbl">Saldo Tersedia</div>
+        </div>
+      </div>
+
+      <div class="charts-section-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Tren Keuangan RTH</div>
+          </div>
+          <canvas id="chart-donasi" height="220"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Alokasi Pengeluaran RTH</div>
+          </div>
+          <canvas id="chart-alokasi" height="150"></canvas>
+        </div>
+      </div>
+
+      <div class="tabs" style="margin-top: 24px;">
+        <div class="tab active" onclick="switchTab('masuk', this)">💚 Donasi Masuk</div>
+        <div class="tab" onclick="switchTab('keluar', this)">💸 Riwayat Pengeluaran</div>
+      </div>
+
+      <div class="tab-panel active" id="tab-masuk">
+        <div class="card">
+          <div class="card-table-header">
+            <h4 class="card-title">Log Kontribusi Donatur</h4>
+            <button class="btn btn-primary btn-sm auth-editor" onclick="openModal('modal-donasi-tambah')"><i class="fas fa-plus"></i> Catat Donasi</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Donatur</th>
+                  <th>Jumlah</th>
+                  <th>Metode</th>
+                  <th>Tanggal</th>
+                  <th>Pesan</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-donasi-masuk"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-keluar">
+        <div class="card">
+          <div class="card-table-header">
+            <h4 class="card-title">Log Penggunaan Dana</h4>
+            <button class="btn btn-primary btn-sm auth-editor" onclick="openModal('modal-donasi-keluar')"><i class="fas fa-plus"></i> Catat Pengeluaran</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Deskripsi Operasional</th>
+                  <th>Jumlah</th>
+                  <th>Kategori</th>
+                  <th>Tanggal</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-donasi-keluar"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-donasi-tambah">
+  <div class="modal">
+    <h3>Catat Pendapatan Donasi Baru</h3><br>
+    <div class="form-group">
+      <input class="form-control" id="don-nama" type="text" placeholder="Nama Donatur / Instansi">
+    </div>
+    <div class="form-group">
+      <input class="form-control" id="don-jumlah" type="number" placeholder="Nominal Donasi (Rp)">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <select class="form-control" id="don-metode">
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="QRIS">QRIS</option>
+          <option value="Tunai">Tunai</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input class="form-control" id="don-tgl" type="date">
+      </div>
+    </div>
+    <div class="form-group">
+      <input class="form-control" id="don-pesan" type="text" placeholder="Pesan Dedikasi (Opsional)">
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('modal-donasi-tambah')">Batal</button>
+      <button class="btn btn-primary" onclick="saveDonasi()"><i class="fas fa-save"></i> Simpan Record</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-donasi-keluar">
+  <div class="modal">
+    <h3>Catat Penggunaan Alokasi Dana</h3><br>
+    <div class="form-group">
+      <input class="form-control" id="kel-desk" type="text" placeholder="Deskripsi Pengeluaran">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <input class="form-control" id="kel-jml" type="number" placeholder="Nominal Dana (Rp)">
+      </div>
+      <div class="form-group">
+        <select class="form-control" id="kel-kat">
+          <option value="Penanaman">Penanaman Pohon Baru</option>
+          <option value="Pemangkasan">Pemangkasan & Perawatan</option>
+          <option value="Hama">Penanganan Hama</option>
+          <option value="Administrasi">Administrasi & Survey</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <input class="form-control" id="kel-tgl" type="date">
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('modal-donasi-keluar')">Batal</button>
+      <button class="btn btn-primary" onclick="savePengeluaran()"><i class="fas fa-save"></i> Simpan Log</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

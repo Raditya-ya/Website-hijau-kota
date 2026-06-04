@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - HijauKota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon">🌿</div>
+      <h2>HijauKota</h2>
+    </div>
+    
+    <div class="auth-header">
+      <h3>Masuk ke Sistem</h3>
+      <p>Silakan masukkan email dan password Anda.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" id="login-email" class="form-control" placeholder="Contoh: admin@hijaukota.id">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="login-password" class="form-control" placeholder="Masukkan password">
+    </div>
+
+    <button class="btn btn-primary" onclick="login()">Masuk</button>
+    
+    <div class="auth-footer">
+      Belum punya akun? <a href="../register/index.html" class="auth-link">Daftar di sini</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
